@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Sabry | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="loader-wrapper">
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>محمد صبري</span>
+        </div>
+        <nav id="main-nav">
+            <a href="#" onclick="showSection('home')" class="active" id="nav-home">الرئيسية</a>
+            <a href="#" onclick="showSection('about')" id="nav-about">نبذة عني</a>
+        </nav>
+        <div class="utils">
+            <a href="https://wa.me/201146566524" target="_blank" class="contact-btn whatsapp" title="واتساب">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="tel:01024702490" class="contact-btn phone" title="اتصال">
+                <i class="fas fa-phone"></i>
+            </a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-sun" id="theme-icon"></i>
+            </button>
+            <button class="menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME SECTION -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>مرحباً بكم في معرض أعمالي</h1>
+                <p>مجموعة مختارة من المشاريع والروابط التقنية التي قمت بتطويرها وتنظيمها لكم.</p>
+            </div>
+            <h2 class="section-title">المشاريع والروابط</h2>
+            <div class="grid-container" id="links-container"></div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+
+            <!-- ABOUT INFO (يظهر أولاً) -->
+            <div class="hero">
+                <div class="about-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h1>محمد صبري</h1>
+                <p>مطور ومصمم ويب | شغوف بالتقنية وتنظيم المعلومات.</p>
+            </div>
+
+            <div class="about-wrapper">
+                <p>أؤمن بأن التصميم البسيط هو أعلى درجات الإبداع. هذا الموقع يمثل بوابة رقمية لتنظيم مواقعي ومشاريعي لتكون متاحة للجميع بضغطة زر واحدة.</p>
+            </div>
+
+            <!-- ===== SHOW CERTIFICATES BUTTON ===== -->
+            <div style="text-align: center;">
+                <button class="show-certs-btn" onclick="toggleCertificates()">
+                    <i class="fas fa-certificate"></i>
+                    <span>عرض شهاداتي (24 شهادة)</span>
+                </button>
+            </div>
+
+            <!-- ===== CERTIFICATES SECTION (مخفي في الأول) ===== -->
+            <div class="cert-section" id="cert-section">
+                <h2 class="section-title">📜 شهاداتي</h2>
+
+                <div class="tabs-container">
+                    <button class="tab-btn active" onclick="switchTab('english')">
+                         الشهادات الإنجليزية
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('arabic')">
+                      الشهادات العربية
+                    </button>
+                </div>
+
+                <!-- English Certificates Tab -->
+                <div id="english-certs" class="tab-content active">
+                    <div class="cert-grid" id="english-grid"></div>
+                </div>
+
+                <!-- Arabic Certificates Tab -->
+                <div id="arabic-certs" class="tab-content">
+                    <div class="cert-grid" id="arabic-grid"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Certificate Modal -->
+    <div class="modal-overlay" id="cert-modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="Certificate" class="modal-image" id="modal-img">
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 <span>محمد صبري</span> - جميع الحقوق محفوظة.</p>
+    </footer>
+
+       <script src="script.js"></script>
+</body>
+</html>
